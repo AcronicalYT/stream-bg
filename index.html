@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Acronical's Stream Background</title>
+        <style>
+            :root {
+                --bg-base: #0a0c14;
+                --orb-1: #3b82f6;
+                --orb-2: #8b5cf6;
+                --orb-3: #06b6d4;
+                --orb-4: #ec4899;
+                --orb-5: #48f68d;
+                --blur-amount: 120px;
+                --orb-opacity: 0.8;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html, body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                background-color: var(--bg-base);
+            }
+
+            .canvas {
+                position: relative;
+                width: 100vw;
+                height: 100vh;
+                overflow: hidden;
+                filter: blur(var(--blur-amount));
+            }
+
+            .orb {
+                position: absolute;
+                border-radius: 50%;
+                opacity: var(--orb-opacity);
+                will-change: transform;
+                mix-blend-mode: screen;
+            }
+
+            .orb-1 {
+                width: 55vw;
+                height: 55vw;
+                background: radial-gradient(circle, var(--orb-1), transparent 70%);
+                top: -15%;
+                left: -10%;
+                animation: drift-1 28s ease-in-out infinite alternate;
+            }
+
+            .orb-2 {
+                width: 50vw;
+                height: 50vw;
+                background: radial-gradient(circle, var(--orb-2), transparent 70%);
+                bottom: -20%;
+                right: -10%;
+                animation: drift-2 34s ease-in-out infinite alternate;
+            }
+
+            .orb-3 {
+                width: 45vw;
+                height: 45vw;
+                background: radial-gradient(circle, var(--orb-3), transparent 70%);
+                top: 20%;
+                right: 15%;
+                animation: drift-3 30s ease-in-out infinite alternate;
+            }
+
+            .orb-4 {
+                width: 40vw;
+                height: 40vw;
+                background: radial-gradient(circle, var(--orb-4), transparent 70%);
+                bottom: 10%;
+                left: 15%;
+                animation: drift-4 38s ease-in-out infinite alternate;
+            }
+
+            .orb-5 {
+                width: 40vw;
+                height: 40vw;
+                background: radial-gradient(circle, var(--orb-5), transparent 70%);
+                bottom: 0;
+                left: 0;
+                animation: drift-5 38s ease-in-out infinite alternate;
+            }
+
+            @keyframes drift-1 {
+                0%   { transform: translate(0, 0) scale(1); }
+                50%  { transform: translate(25vw, 15vh) scale(1.15); }
+                100% { transform: translate(10vw, 35vh) scale(0.95); }
+            }
+
+            @keyframes drift-2 {
+                0%   { transform: translate(0, 0) scale(1.05); }
+                50%  { transform: translate(-20vw, -25vh) scale(0.9); }
+                100% { transform: translate(-35vw, -5vh) scale(1.1); }
+            }
+
+            @keyframes drift-3 {
+                0%   { transform: translate(0, 0) scale(0.95); }
+                50%  { transform: translate(-25vw, 20vh) scale(1.1); }
+                100% { transform: translate(-10vw, -20vh) scale(1); }
+            }
+
+            @keyframes drift-4 {
+                0%   { transform: translate(0, 0) scale(1); }
+                50%  { transform: translate(30vw, -15vh) scale(1.15); }
+                100% { transform: translate(15vw, -30vh) scale(0.9); }
+            }
+
+            @keyframes drift-5 {
+                0%   { transform: translate(0, 0) scale(1); }
+                50%  { transform: translate(15vw, 30vh) scale(0.9); }
+                100% { transform: translate(-15vw, -30vh) scale(1.15); }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="canvas">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+            <div class="orb orb-5"></div>
+        </div>
+    </body>
+</html>
